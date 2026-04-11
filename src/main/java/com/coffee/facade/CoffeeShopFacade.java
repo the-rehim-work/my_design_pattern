@@ -14,8 +14,8 @@ public class CoffeeShopFacade {
     private OrderNotificationSystem notificationSystem;
     private PaymentProcessor paymentProcessor;
 
-    public CoffeeShopFacade(OrderNotificationSystem notificationSystem, PaymentProcessor paymentProcessor) {
-        this.coffeeFactory = new CoffeeFactory();
+    public CoffeeShopFacade(CoffeeFactory coffeeFactory, OrderNotificationSystem notificationSystem, PaymentProcessor paymentProcessor) {
+        this.coffeeFactory = coffeeFactory;
         this.notificationSystem = notificationSystem;
         this.paymentProcessor = paymentProcessor;
     }
@@ -29,10 +29,12 @@ public class CoffeeShopFacade {
 
         double finalPrice = pricingStrategy.calculatePrice(coffee.getCost());
 
-        CoffeePreparation preparation = coffeeType.equalsIgnoreCase("espresso")
-                ? new EspressoPreparation()
-                : new CappuccinoPreparation();
-        preparation.prepare();
+        CoffeePreparation preparation = switch (coffeeType.toLowerCase()) {
+            case "espresso" -> new EspressoPreparation();
+            case "cappuccino" -> new CappuccinoPreparation();
+            case "latte" -> new LattePreparation();
+            default -> throw new IllegalArgumentException("No preparation for: " + coffeeType);
+        };
 
         ProcessOrderCommand command = new ProcessOrderCommand(coffee, notificationSystem);
         command.execute();

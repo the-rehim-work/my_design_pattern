@@ -5,18 +5,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CoffeeShop {
-    private static CoffeeShop instance;
     private List<Coffee> orders;
 
-    private CoffeeShop() {
-        orders = new ArrayList<>();
+    private static class Holder {
+        private static final CoffeeShop INSTANCE = new CoffeeShop();
     }
 
     public static CoffeeShop getInstance() {
-        if (instance == null) {
-            instance = new CoffeeShop();
-        }
-        return instance;
+        return Holder.INSTANCE;
+    }
+
+    private CoffeeShop() {
+        orders = new ArrayList<>();
     }
 
     public void addOrder(Coffee coffee) { orders.add(coffee); }

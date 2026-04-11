@@ -3,6 +3,7 @@ package com.coffee;
 import com.coffee.adapter.*;
 import com.coffee.facade.CoffeeShopFacade;
 import com.coffee.model.Coffee;
+import com.coffee.factory.CoffeeFactory;
 import com.coffee.observer.*;
 import com.coffee.strategy.*;
 
@@ -17,7 +18,7 @@ public class Main {
 
         PaymentProcessor paymentProcessor = new PaymentServiceAdapter(new ThirdPartyPaymentService());
 
-        CoffeeShopFacade facade = new CoffeeShopFacade(notificationSystem, paymentProcessor);
+        CoffeeShopFacade facade = new CoffeeShopFacade(new CoffeeFactory(), notificationSystem, paymentProcessor);
 
         System.out.println("=== Order 1: VIP Espresso with Milk ===");
         Coffee order1 = facade.placeOrder("espresso", true, false, false, new VIPPricing());

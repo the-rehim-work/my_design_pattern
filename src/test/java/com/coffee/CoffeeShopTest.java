@@ -46,6 +46,12 @@ class CoffeeShopTest {
     }
 
     @Test
+    void testFactoryNullType() {
+        CoffeeFactory factory = new CoffeeFactory();
+        assertThrows(IllegalArgumentException.class, () -> factory.createCoffee(null));
+    }
+
+    @Test
     void testDecorator() {
         Coffee coffee = new Espresso();
         coffee = new MilkDecorator(coffee);
@@ -117,7 +123,7 @@ class CoffeeShopTest {
     void testFacade() {
         OrderNotificationSystem system = new OrderNotificationSystem();
         PaymentProcessor processor = new PaymentServiceAdapter(new ThirdPartyPaymentService());
-        CoffeeShopFacade facade = new CoffeeShopFacade(system, processor);
+        CoffeeShopFacade facade = new CoffeeShopFacade(new CoffeeFactory(), system, processor);
         Coffee result = facade.placeOrder("espresso", true, false, false, new VIPPricing());
         assertNotNull(result);
         assertEquals("Espresso, Milk", result.getDescription());

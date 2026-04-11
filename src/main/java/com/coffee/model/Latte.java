@@ -1,8 +1,8 @@
 package com.coffee.model;
 
 public class Latte implements Coffee {
-    private String description = "Latte";
-    private double cost = 4.50;
+    private final String description = "Latte";
+    private final double cost = 4.50;
 
     @Override
     public String getDescription() { return description; }
